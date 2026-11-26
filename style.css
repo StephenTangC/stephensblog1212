@@ -1,0 +1,347 @@
+﻿/* === 默认样式与全局重置 === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    position: relative;
+    background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(0,0,0,0.5)), url('Image/BackTitle.png') no-repeat center center/cover;
+    color: #fff;
+    padding: 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+}
+
+.header-title h1 {
+    font-size: 32px;
+    font-family: Comic Sans MS;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #f4f4f9;
+}
+
+.header-title p {
+    font-size: 18px;
+    font-family: Papyrus, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    opacity: 0.9;
+}
+
+.lang-dropdown {
+    position: relative;
+}
+
+.lang-btn {
+    background-color: rgba(255, 255, 255, 0.7);
+    color: #000;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 7px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+    .lang-btn:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+    }
+
+.lang-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: #fff;
+    color: #333;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    z-index: 10;
+    min-width: 100px;
+}
+
+    .lang-menu a {
+        display: block;
+        padding: 8px 15px;
+        text-decoration: none;
+        color: #333;
+        font-size: 14px;
+    }
+
+        .lang-menu a:hover {
+            background-color: #f0f0f0;
+        }
+/* 鼠标悬停显示语言菜单 (纯CSS简易实现) */
+.lang-dropdown:hover .lang-menu {
+    display: block;
+}
+
+/* 点击展开（手机端没有 hover，JS 会给菜单加上 .show） */
+.lang-menu.show {
+    display: block;
+}
+
+/* === 2. 导航栏 (Navigation) === */
+nav {
+    background-color: #96C2DB;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    gap: 5px;
+    padding: 10px 0;
+}
+
+    nav a {
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 15px;
+        font-size: 15px;
+        font-family: Jokerman;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: background 0.3s;
+    }
+
+        nav a:hover, nav a.active {
+            background-color: #eee;
+            color: #333;
+            border-radius: 12px;
+        }
+
+.nav_avatar {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* === 3. 内容区 (Content) === */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+    min-height: 400px;
+}
+
+.tab-content {
+    display: none;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+    .tab-content.active {
+        display: block;
+    }
+
+/* 博客与项目列表通用样式 */
+.post-card, .project-card {
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+    .post-card:last-child, .project-card:last-child {
+        border-bottom: none;
+    }
+
+    .post-card h3 a, .project-card h3 a {
+        color: #2c3e50;
+        text-decoration: none;
+    }
+
+        .post-card h3 a:hover, .project-card h3 a:hover {
+            color: #3498db;
+            text-decoration: underline;
+        }
+
+.post-item {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+    .post-item img {
+        width: 160px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+.post-date {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.project-item {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+
+    .project-item img {
+        width: 200px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+/* About me 样式 */
+.about-profile {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 40%;
+    object-fit: cover;
+}
+
+/* Contact 表单样式 */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+    .contact-form label {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .contact-form input, .contact-form textarea {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+        width: 100%;
+    }
+
+    .contact-form button {
+        background-color: #839cff;
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+        .contact-form button:hover {
+            background-color: #335cf8;
+        }
+
+/* === 4. 页尾 (Footer) === */
+footer {
+    background: linear-gradient(rgba(255, 255, 255, 0.1), #eee), url('Image/Back02.png') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+    footer .social-links {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+        footer .social-links a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+            footer .social-links a:hover {
+                text-decoration: underline;
+            }
+
+@media screen and (max-width: 768px) {
+    /* 1. 调整顶栏标题大小，防止超出屏幕 */
+    header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        padding: 20px 15px;
+    }
+
+    .header-title h1 {
+        font-size: 22px;
+    }
+
+    .header-title p {
+        font-size: 14px;
+    }
+
+    /* 2. 缩小导航栏字体和内边距，防止每个词独立成行 */
+    nav a {
+        padding: 8px 12px;
+        font-size: 9px;
+        display: flex;
+        align-items: center;
+        text-align: center;
+    }
+
+    .nav_avatar {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        border-radius: 12px;
+    }
+
+    /* 3. 让项目和博客列表在手机上纵向排列（图片在上，文字在下），防止挤压 */
+    .post-item, .project-item, .about-profile {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+        .post-item img, .project-item img {
+            width: 100%;
+            height: auto;
+        }
+
+    /* 4. 减小主内容区的内边距 */
+    /* 4. Reduzieren Sie den Abstand des Hauptinhaltsbereichs */
+
+    main {
+        margin: 15px 10px;
+        padding: 0 10px;
+    }
+
+    .tab-content {
+        padding: 15px;
+    }
+}
