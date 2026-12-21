@@ -213,6 +213,33 @@ main {
         border-radius: 12px;
     }
 
+.gallery {
+    position: relative;
+    width: 99%;
+    margin: 0 auto;
+    user-select: none;
+}
+
+    .gallery img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+    }
+
+.gallery-counter {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    pointer-events: none;
+}
+
 /* About me 样式 */
 .about-profile {
     display: flex;
